@@ -1,0 +1,28 @@
+<aside class="sidebar">
+  <div class="brand">
+    JEWEL RETAIL
+  </div>
+
+  <nav class="navigation" aria-label="Main navigation">
+    <p class="menu-title">MAIN MENU</p>
+
+    @for (item of navigationItems; track item.route) {
+      @if (item.enabled) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          class="nav-link">
+          {{ item.label }}
+        </a>
+      } @else {
+        <span class="nav-link disabled">
+          {{ item.label }}
+        </span>
+      }
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    Jewellery Management v1.0
+  </div>
+</aside>

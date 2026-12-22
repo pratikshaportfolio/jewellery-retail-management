@@ -1,0 +1,54 @@
+<section class="retailers">
+  <div class="page-header">
+    <h1>Retailers</h1>
+    <p>Manage and view registered jewellery retailers.</p>
+  </div>
+
+  <div class="table-card">
+    <div class="table-header">
+      <h2>Retailer List</h2>
+      <span>{{ retailers.length }} retailers</span>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Retailer Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (retailer of retailers; track retailer.id) {
+            <tr>
+              <td>{{ retailer.id }}</td>
+              <td>{{ retailer.name }}</td>
+              <td>{{ retailer.email }}</td>
+              <td>{{ retailer.phone }}</td>
+              <td>{{ retailer.city }}</td>
+              <td>
+                <span
+                  class="status"
+                  [class.active]="retailer.status === 'active'"
+                  [class.inactive]="retailer.status === 'inactive'">
+                  {{ retailer.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-state">
+                No retailers found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
